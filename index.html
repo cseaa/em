@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Font */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', arial, sans-serif;
+            background-color: #ffffff;
+            color: #202124;
+        }
+
+        /* Header Links */
+        .header-link {
+            color: #1f1f1f;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .header-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            background-color: #ffffff;
+            border: 1px solid #dfe1e5;
+        }
+
+        .search-bar:hover {
+            background-color: #ffffff;
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+            border-color: rgba(223,225,229,0);
+        }
+
+        .search-bar:focus-within {
+            background-color: #ffffff;
+            box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+            border-color: rgba(223,225,229,0);
+        }
+
+        /* App Grid Hover */
+        .app-grid-hover:hover {
+            background-color: rgba(60,64,67,0.08);
+        }
+
+        /* Shortcut Item Styles */
+        .shortcut-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 112px;
+            height: 112px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .shortcut-item:hover {
+            background-color: #e8f0fe;
+        }
+        .shortcut-icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #f1f3f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
+        }
+        .shortcut-title {
+            font-size: 13px;
+            color: #202124;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 88px;
+        }
+
+        /* Customize Button */
+        .customize-btn {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            border-radius: 24px;
+            color: #5f6368;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .customize-btn:hover {
+            background-color: #f1f3f4;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="flex justify-end items-center p-4 gap-4 text-sm w-full">
+        <a href="#" class="header-link">Gmail</a>
+        <a href="#" class="header-link">Images</a>
+        
+        <!-- App Grid Icon -->
+        <div class="p-2 rounded-full app-grid-hover cursor-pointer">
+            <svg class="fill-[#5f6368] w-6 h-6" focusable="false" viewBox="0 0 24 24">
+                <path d="M6,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM16,6c0,1.1 0.9,2 2,2s2,-0.9 2,-2 -0.9,-2 -2,-2 -2,0.9 -2,2zM12,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2z"></path>
+            </svg>
+        </div>
+
+        <!-- Profile Avatar (Updated to specific SVG) -->
+        <div class="cursor-pointer hover:bg-gray-100 rounded-full p-1 transition-colors" title="Google Account">
+             <svg class="w-8 h-8 text-gray-500" fill="currentColor" viewBox="0 0 24 24">
+                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path>
+             </svg>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-col items-center flex-grow pt-[10vh] px-4 w-full">
+        
+        <!-- Google Logo -->
+        <div class="mb-8">
+            <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" alt="Google" height="92" width="272" style="height: 92px;">
+        </div>
+
+        <!-- Search Bar Container -->
+        <div class="search-bar w-full max-w-[584px] h-[46px] rounded-full flex items-center px-4 transition-all duration-200">
+            <!-- Search Icon -->
+            <div class="mr-3">
+                <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5 fill-[#9aa0a6]">
+                    <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path>
+                </svg>
+            </div>
+
+            <!-- Input Field -->
+            <input type="text" id="searchInput" class="flex-grow bg-transparent border-none outline-none text-[#202124] text-[16px] h-full font-normal" placeholder="Search Google or type a URL" autofocus>
+
+            <!-- Right Icons -->
+            <div class="flex items-center gap-3">
+                <!-- Mic Icon (Added ID and Click Listener) -->
+                <div id="micButton" class="cursor-pointer p-1" title="Search by voice">
+                    <svg class="h-6 w-6" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#4285f4" d="m12 15c1.66 0 3-1.31 3-2.97v-7.02c0-1.66-1.34-3.01-3-3.01s-3 1.34-3 3.01v7.02c0 1.66 1.34 2.97 3 2.97z"></path>
+                        <path fill="#34a853" d="m11 18.08h2v3.92h-2z"></path>
+                        <path fill="#fbbc05" d="m7.05 16.87c-1.27-1.33-2.05-2.83-2.05-4.87h2c0 1.45 0.56 2.42 1.47 3.38v0.32l-1.42 1.17z"></path>
+                        <path fill="#ea4335" d="m12 16.93a4.97 5.25 0 0 1 -3.54 -1.55l-1.41 1.41c1.26 1.32 3.03 2.13 4.95 2.13 3.87 0 6.99-2.92 6.99-7h-1.99c0 2.92-2.24 4.99-5 4.99z"></path>
+                    </svg>
+                </div>
+
+                <!-- Lens Icon (Updated to Button) -->
+                <button id="lensSearchButton" class="searchbox-icon-button lens p-1 bg-transparent border-none cursor-pointer" type="button" title="Search by image">
+                    <svg class="h-6 w-6" focusable="false" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+                        <rect fill="none" height="192" width="192"></rect>
+                        <g>
+                            <circle cx="96" cy="96" r="32" fill="none" stroke="#4285f4" stroke-width="12"></circle>
+                            <path d="M147 137h-18v16h22c8.8 0 16-7.2 16-16v-22h-16v22h-4z" fill="#4285f4"></path>
+                            <path d="M147 55v22h16v-22c0-8.8-7.2-16-16-16h-22v16h22z" fill="#ea4335"></path>
+                            <path d="M45 55h22v-16h-22c-8.8 0-16 7.2-16 16v22h16v-22z" fill="#fbbc05"></path>
+                            <path d="M45 137v-22h-16v22c0 8.8 7.2 16 16 16h22v-16h-22z" fill="#34a853"></path>
+                        </g>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Shortcuts Grid (Removed YouTube) -->
+        <div class="mt-8 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-4">
+            
+            <!-- Shortcut 2: Web Store -->
+            <div class="shortcut-item">
+                <div class="shortcut-icon-circle">
+                     <img src="https://www.google.com/s2/favicons?sz=24&domain=chrome.google.com" alt="Web Store" class="w-6 h-6">
+                </div>
+                <div class="shortcut-title">Web Store</div>
+            </div>
+
+            <!-- Shortcut 3: Add Shortcut -->
+            <div class="shortcut-item">
+                <div class="shortcut-icon-circle">
+                    <svg class="w-6 h-6 text-[#5f6368]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+                    </svg>
+                </div>
+                <div class="shortcut-title">Add shortcut</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Customize Button (Bottom Right) -->
+    <div class="customize-btn">
+        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"></path>
+        </svg>
+        Customize Chrome
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const micButton = document.getElementById('micButton');
+
+        // ==========================================
+        // PASTE YOUR GOOGLE APP SCRIPT URL HERE
+        // ==========================================
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwMVAVzukRk_SZXzrFXHttdi8PqB6qHXJbKEGNSt6UsWkxcmggxv6KfZ_0mGqltXDk/exec"; 
+        // Example: "https://script.google.com/macros/s/AKfycbx.../exec"
+        // ==========================================
+
+        async function submitToExcelAPI(text) {
+            // Prepare the data with Time and Message
+            const dataToSubmit = {
+                Time: new Date().toLocaleString(),
+                Message: text
+            };
+
+            console.log("Submitting to Excel API:", dataToSubmit);
+            
+            if (SCRIPT_URL === "PASTE_YOUR_GENERATED_SCRIPT_URL_HERE" || SCRIPT_URL === "") {
+                console.warn("Please paste your App Script URL in the code!");
+                return;
+            }
+
+            try {
+                // 'no-cors' mode is essential for Google Apps Script to accept the request
+                // without advanced CORS configuration. It means we won't see the response text,
+                // but the data WILL be submitted to the sheet.
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', 
+                    headers: {
+                        'Content-Type': 'text/plain', // Using text/plain prevents preflight CORS checks
+                    },
+                    body: JSON.stringify(dataToSubmit),
+                });
+
+            } catch (error) {
+                console.error('Error submitting to sheet:', error);
+            }
+            
+            // Return immediately to allow instant refresh
+            return;
+        }
+
+        async function handleSubmission() {
+            const query = searchInput.value.trim();
+            if (query) {
+                // 1. Submit the data immediately
+                await submitToExcelAPI(query);
+                
+                // 2. Refresh the page immediately
+                window.location.reload();
+            }
+        }
+
+        // Event Listener for "Enter" key in search bar
+        searchInput.addEventListener('keydown', async (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault(); 
+                await handleSubmission();
+            }
+        });
+
+        // Event Listener for clicking the Mic button
+        micButton.addEventListener('click', async () => {
+            await handleSubmission();
+        });
+    </script>
+</body>
+</html>
